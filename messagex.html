@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectX - Anonymous College Messaging</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .message-form {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .messages-container {
+            flex: 2;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #6a11cb;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .message:hover {
+            transform: translateX(5px);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .message-content {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .branch-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            font-size: 0.8rem;
+            margin-right: 8px;
+        }
+        
+        .year-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #e0e0e0;
+            color: #333;
+            font-size: 0.8rem;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+        
+        /* Reply button styling */
+        .reply-btn {
+            background: transparent;
+            color: #6a11cb;
+            border: 1px solid #6a11cb;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .reply-btn:hover {
+            background: #6a11cb;
+            color: white;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .reply-form {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            display: none;
+        }
+        
+        .reply-form textarea {
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        
+        .reply-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .reply-actions button {
+            width: auto;
+            padding: 8px 16px;
+        }
+        
+        .cancel-reply {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .replies-container {
+            margin-top: 15px;
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+        }
+        
+        .reply {
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #2575fc;
+        }
+        
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .reply-content {
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+        
+        /* Modal for reply restrictions */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-icon {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+        
+        .modal h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .modal p {
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .modal-close {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+            
+            .message-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .reply-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1>ConnectX</h1>
+            <p class="tagline">Anonymous messaging platform for college students</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="message-form">
+                <h2>Send Anonymous Message</h2>
+                <div class="form-group">
+                    <label for="branch">Select Branch:</label>
+                    <select id="branch">
+                        <option value="">Select your branch</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="CSBS">CSBS</option>
+                        <option value="CSD">CSD</option>
+                        <option value="AIDS">AIDS</option>
+                        <option value="AIML">AIML</option>
+                        <option value="AI">AI</option>
+                        <option value="AIR">AIR</option>
+                        <option value="Chemical">Chemical</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Mechanical">Mechanical</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">Select Year:</label>
+                    <select id="year">
+                        <option value="">Select your year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" placeholder="Type your message here..."></textarea>
+                </div>
+                
+                <button id="send-btn">
+                    <i class="fas fa-paper-plane"></i> Send Anonymously
+                </button>
+            </div>
+            
+            <div class="messages-container">
+                <h2>Recent Messages</h2>
+                <div id="messages-list">
+                    <!-- Sample messages -->
+                    <div class="message" data-year="2">
+                        <div class="message-header">
+                            <div>
+                                <span class="branch-tag">Computer Science</span>
+                                <span class="year-tag">2nd Year</span>
+                            </div>
+                            <span>Today, 10:30 AM</span>
+                        </div>
+                        <div class="message-content">
+                            Does anyone have notes for Data Structures and Algorithms midterm?
+                        </div>
+                        <button class="reply-btn" data-message-id="1">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        
+                        <div class="reply-form" id="reply-form-1">
+                            <div class="form-group">
+                                <label for="reply-branch-1">Your Branch:</label>
+                                <select id="reply-branch-1" class="reply-branch">
+                                    <option value="">Select your branch</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="CSBS">CSBS</option>
+                                    <option value="CSD">CSD</option>
+                                    <option value="AIDS">AIDS</option>
+                                    <option value="AIML">AIML</option>
+                                    <option value="AI">AI</option>
+                                    <option value="AIR">AIR</option>
+                                    <option value="Chemical">Chemical</option>
+                                    <option value="Civil">Civil</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reply-year-1">Your Year:</label>
+                                <select id="reply-year-1" class="reply-year">
+                                    <option value="">Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <textarea class="reply-message" placeholder="Type your reply here..."></textarea>
+                            <div class="reply-actions">
+                                <button class="cancel-reply">Cancel</button>
+                                <button class="send-reply" data-message-id="1">Send Reply</button>
+                            </div>
+                        </div>
+                        
+                        <div class="replies-container">
+                            <!-- Sample reply -->
+                            <div class="reply">
+                                <div class="reply-header">
+                                    <span class="branch-tag">CSBS</span>
+                                    <span>Today, 11:45 AM</span>
+                                </div>
+                                <div class="reply-content">
+                                    I have comprehensive notes from last year. I'll share them with you!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="message" data-year="3">
+                        <div class="message-header">
+                            <div>
+                                <span class="branch-tag">AIML</span>
+                                <span class="year-tag">3rd Year</span>
+                            </div>
+                            <span>Today, 09:15 AM</span>
+                        </div>
+                        <div class="message-content">
+                            Looking for a study group for Machine Learning project. Anyone interested?
+                        </div>
+                        <button class="reply-btn" data-message-id="2">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        
+                        <div class="reply-form" id="reply-form-2">
+                            <div class="form-group">
+                                <label for="reply-branch-2">Your Branch:</label>
+                                <select id="reply-branch-2" class="reply-branch">
+                                    <option value="">Select your branch</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="CSBS">CSBS</option>
+                                    <option value="CSD">CSD</option>
+                                    <option value="AIDS">AIDS</option>
+                                    <option value="AIML">AIML</option>
+                                    <option value="AI">AI</option>
+                                    <option value="AIR">AIR</option>
+                                    <option value="Chemical">Chemical</option>
+                                    <option value="Civil">Civil</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reply-year-2">Your Year:</label>
+                                <select id="reply-year-2" class="reply-year">
+                                    <option value="">Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <textarea class="reply-message" placeholder="Type your reply here..."></textarea>
+                            <div class="reply-actions">
+                                <button class="cancel-reply">Cancel</button>
+                                <button class="send-reply" data-message-id="2">Send Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="message" data-year="4">
+                        <div class="message-header">
+                            <div>
+                                <span class="branch-tag">Mechanical</span>
+                                <span class="year-tag">4th Year</span>
+                            </div>
+                            <span>Yesterday, 05:45 PM</span>
+                        </div>
+                        <div class="message-content">
+                            Seniors, any advice for placement preparation for core mechanical companies?
+                        </div>
+                        <button class="reply-btn" data-message-id="3">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        
+                        <div class="reply-form" id="reply-form-3">
+                            <div class="form-group">
+                                <label for="reply-branch-3">Your Branch:</label>
+                                <select id="reply-branch-3" class="reply-branch">
+                                    <option value="">Select your branch</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="CSBS">CSBS</option>
+                                    <option value="CSD">CSD</option>
+                                    <option value="AIDS">AIDS</option>
+                                    <option value="AIML">AIML</option>
+                                    <option value="AI">AI</option>
+                                    <option value="AIR">AIR</option>
+                                    <option value="Chemical">Chemical</option>
+                                    <option value="Civil">Civil</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reply-year-3">Your Year:</label>
+                                <select id="reply-year-3" class="reply-year">
+                                    <option value="">Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <textarea class="reply-message" placeholder="Type your reply here..."></textarea>
+                            <div class="reply-actions">
+                                <button class="cancel-reply">Cancel</button>
+                                <button class="send-reply" data-message-id="3">Send Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="message" data-year="1">
+                        <div class="message-header">
+                            <div>
+                                <span class="branch-tag">Civil</span>
+                                <span class="year-tag">1st Year</span>
+                            </div>
+                            <span>Yesterday, 03:20 PM</span>
+                        </div>
+                        <div class="message-content">
+                            Can someone explain the best way to approach engineering drawing practicals?
+                        </div>
+                        <button class="reply-btn" data-message-id="4">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        
+                        <div class="reply-form" id="reply-form-4">
+                            <div class="form-group">
+                                <label for="reply-branch-4">Your Branch:</label>
+                                <select id="reply-branch-4" class="reply-branch">
+                                    <option value="">Select your branch</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="CSBS">CSBS</option>
+                                    <option value="CSD">CSD</option>
+                                    <option value="AIDS">AIDS</option>
+                                    <option value="AIML">AIML</option>
+                                    <option value="AI">AI</option>
+                                    <option value="AIR">AIR</option>
+                                    <option value="Chemical">Chemical</option>
+                                    <option value="Civil">Civil</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reply-year-4">Your Year:</label>
+                                <select id="reply-year-4" class="reply-year">
+                                    <option value="">Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <textarea class="reply-message" placeholder="Type your reply here..."></textarea>
+                            <div class="reply-actions">
+                                <button class="cancel-reply">Cancel</button>
+                                <button class="send-reply" data-message-id="4">Send Reply</button>
+                            </div>
+                        </div>
+                        
+                        <div class="replies-container">
+                            <!-- Sample reply -->
+                            <div class="reply">
+                                <div class="reply-header">
+                                    <span class="branch-tag">Civil</span>
+                                    <span>Yesterday, 04:30 PM</span>
+                                </div>
+                                <div class="reply-content">
+                                    Focus on isometric projections and practice previous years' questions. That helped me a lot!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-user-secret"></i>
+                <h3>Complete Anonymity</h3>
+                <p>Your identity is completely protected. Send messages without revealing who you are.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Branch Specific</h3>
+                <p>Connect with students from your branch or across different departments.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-comment-dots"></i>
+                <h3>Open Communication</h3>
+                <p>Ask questions, share information, and communicate freely without hesitation.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Restriction Modal -->
+    <div class="modal" id="restriction-modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3>Reply Restriction</h3>
+            <p id="modal-message">Only seniors can reply to this message. Please select a higher year to continue.</p>
+            <button class="modal-close">Okay</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>ConnectX - Anonymous Messaging Platform | For College Use Only</p>
+            <p>© 2023 ConnectX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sendBtn = document.getElementById('send-btn');
+            const messageInput = document.getElementById('message');
+            const branchSelect = document.getElementById('branch');
+            const yearSelect = document.getElementById('year');
+            const messagesList = document.getElementById('messages-list');
+            const modal = document.getElementById('restriction-modal');
+            const modalMessage = document.getElementById('modal-message');
+            const modalClose = document.querySelector('.modal-close');
+            
+            // Year to numeric value mapping
+            const yearValues = {
+                "1st Year": 1,
+                "2nd Year": 2,
+                "3rd Year": 3,
+                "4th Year": 4
+            };
+            
+            // Sample messages data
+            const sampleMessages = [
+                {
+                    branch: "Computer Science",
+                    year: "2nd Year",
+                    yearValue: 2,
+                    time: "Today, 10:30 AM",
+                    content: "Does anyone have notes for Data Structures and Algorithms midterm?",
+                    id: 1,
+                    replies: [
+                        {
+                            branch: "CSBS",
+                            time: "Today, 11:45 AM",
+                            content: "I have comprehensive notes from last year. I'll share them with you!"
+                        }
+                    ]
+                },
+                {
+                    branch: "AIML",
+                    year: "3rd Year",
+                    yearValue: 3,
+                    time: "Today, 09:15 AM",
+                    content: "Looking for a study group for Machine Learning project. Anyone interested?",
+                    id: 2,
+                    replies: []
+                },
+                {
+                    branch: "Mechanical",
+                    year: "4th Year",
+                    yearValue: 4,
+                    time: "Yesterday, 05:45 PM",
+                    content: "Seniors, any advice for placement preparation for core mechanical companies?",
+                    id: 3,
+                    replies: []
+                },
+                {
+                    branch: "Civil",
+                    year: "1st Year",
+                    yearValue: 1,
+                    time: "Yesterday, 03:20 PM",
+                    content: "Can someone explain the best way to approach engineering drawing practicals?",
+                    id: 4,
+                    replies: [
+                        {
+                            branch: "Civil",
+                            time: "Yesterday, 04:30 PM",
+                            content: "Focus on isometric projections and practice previous years' questions. That helped me a lot!"
+                        }
+                    ]
+                }
+            ];
+            
+            // Function to add a new message
+            function addMessage(branch, year, content) {
+                const messageId = Date.now(); // Unique ID based on timestamp
+                const yearValue = yearValues[year];
+                
+                const messageEl = document.createElement('div');
+                messageEl.className = 'message';
+                messageEl.dataset.year = yearValue;
+                
+                // Get current time
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const dateString = now.toDateString() === new Date().toDateString() ? 
+                    'Today' : now.toLocaleDateString([], { month: 'short', day: 'numeric' });
+                
+                messageEl.innerHTML = `
+                    <div class="message-header">
+                        <div>
+                            <span class="branch-tag">${branch}</span>
+                            <span class="year-tag">${year}</span>
+                        </div>
+                        <span>${dateString}, ${timeString}</span>
+                    </div>
+                    <div class="message-content">${content}</div>
+                    <button class="reply-btn" data-message-id="${messageId}">
+                        <i class="fas fa-reply"></i> Reply
+                    </button>
+                    
+                    <div class="reply-form" id="reply-form-${messageId}">
+                        <div class="form-group">
+                            <label for="reply-branch-${messageId}">Your Branch:</label>
+                            <select id="reply-branch-${messageId}" class="reply-branch">
+                                <option value="">Select your branch</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="CSBS">CSBS</option>
+                                <option value="CSD">CSD</option>
+                                <option value="AIDS">AIDS</option>
+                                <option value="AIML">AIML</option>
+                                <option value="AI">AI</option>
+                                <option value="AIR">AIR</option>
+                                <option value="Chemical">Chemical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Mechanical">Mechanical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reply-year-${messageId}">Your Year:</label>
+                            <select id="reply-year-${messageId}" class="reply-year">
+                                <option value="">Select your year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+                        <textarea class="reply-message" placeholder="Type your reply here..."></textarea>
+                        <div class="reply-actions">
+                            <button class="cancel-reply">Cancel</button>
+                            <button class="send-reply" data-message-id="${messageId}">Send Reply</button>
+                        </div>
+                    </div>
+                    
+                    <div class="replies-container"></div>
+                `;
+                
+                messagesList.prepend(messageEl);
+                
+                // Add event listeners to the new reply button
+                const replyBtn = messageEl.querySelector('.reply-btn');
+                replyBtn.addEventListener('click', function() {
+                    const form = messageEl.querySelector('.reply-form');
+                    const isVisible = form.style.display === 'block';
+                    
+                    // Hide all other reply forms
+                    document.querySelectorAll('.reply-form').forEach(f => {
+                        f.style.display = 'none';
+                    });
+                    
+                    // Toggle this form
+                    form.style.display = isVisible ? 'none' : 'block';
+                });
+                
+                // Add event listener to cancel button
+                const cancelBtn = messageEl.querySelector('.cancel-reply');
+                cancelBtn.addEventListener('click', function() {
+                    messageEl.querySelector('.reply-form').style.display = 'none';
+                });
+                
+                // Add event listener to send reply button
+                const sendReplyBtn = messageEl.querySelector('.send-reply');
+                sendReplyBtn.addEventListener('click', function() {
+                    const replyBranch = messageEl.querySelector('.reply-branch').value;
+                    const replyYear = messageEl.querySelector('.reply-year').value;
+                    const replyContent = messageEl.querySelector('.reply-message').value.trim();
+                    const originalYearValue = parseInt(messageEl.dataset.year);
+                    
+                    if (!replyBranch) {
+                        alert('Please select your branch');
+                        return;
+                    }
+                    
+                    if (!replyYear) {
+                        alert('Please select your year');
+                        return;
+                    }
+                    
+                    if (!replyContent) {
+                        alert('Please enter a reply message');
+                        return;
+                    }
+                    
+                    const replyYearValue = yearValues[replyYear];
+                    
+                    // Check if the reply is from a higher year
+                    if (replyYearValue <= originalYearValue) {
+                        modalMessage.textContent = `Only students from higher years can reply to this message. Please select a higher year to continue.`;
+                        modal.style.display = 'flex';
+                        return;
+                    }
+                    
+                    // Add the reply
+                    addReply(messageId, replyBranch, replyYear, replyContent);
+                    
+                    // Clear and hide the form
+                    messageEl.querySelector('.reply-branch').selectedIndex = 0;
+                    messageEl.querySelector('.reply-year').selectedIndex = 0;
+                    messageEl.querySelector('.reply-message').value = '';
+                    messageEl.querySelector('.reply-form').style.display = 'none';
+                });
+                
+                // Clear the form
+                messageInput.value = '';
+                branchSelect.selectedIndex = 0;
+                yearSelect.selectedIndex = 0;
+            }
+            
+            // Function to add a reply to a message
+            function addReply(messageId, branch, year, content) {
+                const messageEl = document.querySelector(`.message .reply-btn[data-message-id="${messageId}"]`).closest('.message');
+                const repliesContainer = messageEl.querySelector('.replies-container');
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const dateString = now.toDateString() === new Date().toDateString() ? 
+                    'Today' : now.toLocaleDateString([], { month: 'short', day: 'numeric' });
+                
+                const replyEl = document.createElement('div');
+                replyEl.className = 'reply';
+                replyEl.innerHTML = `
+                    <div class="reply-header">
+                        <span class="branch-tag">${branch}</span>
+                        <span>${dateString}, ${timeString}</span>
+                    </div>
+                    <div class="reply-content">${content}</div>
+                `;
+                
+                repliesContainer.appendChild(replyEl);
+            }
+            
+            // Send button click event
+            sendBtn.addEventListener('click', function() {
+                const branch = branchSelect.value;
+                const year = yearSelect.value;
+                const content = messageInput.value.trim();
+                
+                if (!branch) {
+                    alert('Please select your branch');
+                    return;
+                }
+                
+                if (!year) {
+                    alert('Please select your year');
+                    return;
+                }
+                
+                if (!content) {
+                    alert('Please enter a message');
+                    return;
+                }
+                
+                addMessage(branch, year, content);
+            });
+            
+            // Allow sending message with Enter key (but with Shift+Enter for new line)
+            messageInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendBtn.click();
+                }
+            });
+            
+            // Add event listeners to all existing reply buttons
+            document.querySelectorAll('.reply-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const messageId = this.dataset.messageId;
+                    const form = document.getElementById(`reply-form-${messageId}`);
+                    const isVisible = form.style.display === 'block';
+                    
+                    // Hide all other reply forms
+                    document.querySelectorAll('.reply-form').forEach(f => {
+                        f.style.display = 'none';
+                    });
+                    
+                    // Toggle this form
+                    form.style.display = isVisible ? 'none' : 'block';
+                });
+            });
+            
+            // Add event listeners to all existing cancel buttons
+            document.querySelectorAll('.cancel-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const form = this.closest('.reply-form');
+                    form.style.display = 'none';
+                });
+            });
+            
+            // Add event listeners to all existing send reply buttons
+            document.querySelectorAll('.send-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const messageId = this.dataset.messageId;
+                    const form = document.getElementById(`reply-form-${messageId}`);
+                    const replyBranch = form.querySelector('.reply-branch').value;
+                    const replyYear = form.querySelector('.reply-year').value;
+                    const replyContent = form.querySelector('.reply-message').value.trim();
+                    const originalYearValue = parseInt(form.closest('.message').dataset.year);
+                    
+                    if (!replyBranch) {
+                        alert('Please select your branch');
+                        return;
+                    }
+                    
+                    if (!replyYear) {
+                        alert('Please select your year');
+                        return;
+                    }
+                    
+                    if (!replyContent) {
+                        alert('Please enter a reply message');
+                        return;
+                    }
+                    
+                    const replyYearValue = yearValues[replyYear];
+                    
+                    // Check if the reply is from a higher year
+                    if (replyYearValue <= originalYearValue) {
+                        modalMessage.textContent = `Only students from higher years can reply to this message. Please select a higher year to continue.`;
+                        modal.style.display = 'flex';
+                        return;
+                    }
+                    
+                    // Add the reply
+                    addReply(messageId, replyBranch, replyYear, replyContent);
+                    
+                    // Clear and hide the form
+                    form.querySelector('.reply-branch').selectedIndex = 0;
+                    form.querySelector('.reply-year').selectedIndex = 0;
+                    form.querySelector('.reply-message').value = '';
+                    form.style.display = 'none';
+                });
+            });
+            
+            // Modal close button
+            modalClose.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

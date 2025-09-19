@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectX - Your Campus Connection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-heavy: 0 15px 35px rgba(31, 38, 135, 0.5);
+            --backdrop-blur: blur(20px);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: var(--text-primary);
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Advanced Background Animations */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: var(--backdrop-blur);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .floating-shape:nth-child(odd) {
+            background: linear-gradient(45deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.1));
+            animation-direction: reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.5;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg) scale(1.1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg) scale(0.9);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translateY(-20px) rotate(270deg) scale(1.05);
+                opacity: 0.7;
+            }
+        }
+        
+        /* Geometric Background Patterns */
+        .geometric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+        }
+        
+        /* Header Enhancement */
+        .header {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 40px;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: var(--backdrop-blur);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .header.scrolled {
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo-small {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ffffff, #f093fb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-small::before {
+            content: '💬';
+            font-size: 1.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .login-btn, .user-profile {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: var(--backdrop-blur);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+        
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .user-profile {
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+        }
+        
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            padding: 120px 40px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: slideUp 1.2s ease-out;
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffffff 0%, #f093fb 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: var(--backdrop-blur);
+            text-decoration: none;
+            color: inherit;
+            min-height: 280px;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.4);
+        }
+        
+        .feature-icon i {
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .feature-status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-available {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .status-coming {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        /* Coming Soon Feature */
+        .feature-coming {
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        .feature-coming:hover {
+            transform: none;
+            box-shadow: var(--shadow-light);
+        }
+        
+        /* Modal Enhancements */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: var(--primary-gradient);
+            padding: 50px 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--backdrop-blur);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .close-modal:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .modal h2 {
+            margin-bottom: 12px;
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+        
+        .modal .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .google-signin-btn {
+            background: white;
+            color: #1f2937;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .google-signin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .google-signin-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .google-icon {
+            width: 20px;
+            height: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M17.6 9.2l-.1-1.8H9v3.4h4.8C13.6 12 13 13 12 13.6v2.2h3A8.8 8.8 0 0 0 17.6 9.2z' fill='%234285F4'/%3E%3Cpath d='M9 18c2.4 0 4.5-.8 6-2.2l-3-2.2a5.4 5.4 0 0 1-8-2.9H1V13a9 9 0 0 0 8 5z' fill='%2334A853'/%3E%3Cpath d='M4 10.7a5.4 5.4 0 0 1 0-3.4V5H1a9 9 0 0 0 0 8l3-2.3z' fill='%23FBBC05'/%3E%3Cpath d='M9 3.6c1.3 0 2.5.4 3.4 1.3L15 2.3A9 9 0 0 0 1 5l3 2.4a5.4 5.4 0 0 1 5-3.7z' fill='%23EA4335'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 80px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding: 40px 20px;
+            border-top: 1px solid var(--glass-border);
+            width: 100%;
+            max-width: 1400px;
+        }
+        
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .feature-card {
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .container {
+                padding: 100px 20px 40px;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .modal-content {
+                padding: 40px 30px;
+            }
+        }
+        
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+        
+        .success-message.show {
+            transform: translateX(0);
+        }
+        
+        .error-message {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+        
+        /* Google Sign-In Button Container */
+        #g_id_onload {
+            display: none;
+        }
+        
+        /* Custom Google Sign-In Button */
+        .g_id_signin {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animations -->
+    <div class="background-animation" id="backgroundAnimation"></div>
+    <div class="geometric-bg"></div>
+    
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="logo-small">
+            ConnectX
+        </div>
+        <div class="auth-section">
+            <button class="login-btn" id="loginBtn">
+                <i class="fas fa-user"></i>
+                Sign In
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>ConnectX</h1>
+            <p class="tagline">Anonymous messaging platform for college students</p>
+            <p class="description">Your comprehensive platform for campus resources, connections, and academic success. Connect, share, and grow with your campus community.</p>
+        </section>
+        
+        <!-- Features Grid -->
+        <section class="features-grid">
+            <a href="messagex.html" class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Anonymous Messaging</h3>
+                <p>Send and receive messages anonymously within your campus community. Share thoughts, ask questions, and connect safely.</p>
+                <span class="feature-status status-available">Available</span>
+            </a>
+            
+            <a href="pyq.html" class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>PYQ & Question Papers</h3>
+                <p>Access comprehensive previous year question papers, practice tests, and exam materials for better preparation.</p>
+                <span class="feature-status status-available">Available</span>
+            </a>
+            
+            <a href="notes.html" class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Study Notes & References</h3>
+                <p>Discover curated study materials, reference guides, and comprehensive notes shared by your peers.</p>
+                <span class="feature-status status-available">Available</span>
+            </a>
+            
+            <a href="review.html" class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Reviews & Feedback</h3>
+                <p>Read honest reviews about courses, professors, and campus facilities to make informed decisions.</p>
+                <span class="feature-status status-available">Available</span>
+            </a>
+            
+            <div class="feature-card feature-coming">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Advanced Features</h3>
+                <p>Exciting new features including study groups, event planning, and enhanced collaboration tools are coming soon.</p>
+                <span class="feature-status status-coming">Coming Soon</span>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 ConnectX | Connecting Campus Communities Worldwide</p>
+        <p>Built with ❤️ for students, by students</p>
+    </footer>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Welcome to ConnectX</h2>
+            <p class="subtitle">Sign in to access all campus features</p>
+            
+            <div id="g_id_onload"
+                data-client_id="774428623756-dkfrlkkgm060mha64piob55ras8i6866.apps.googleusercontent.com"
+                data-context="signin"
+                data-ux_mode="popup"
+                data-callback="handleGoogleSignIn"
+                data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin"
+                data-type="standard"
+                data-shape="rectangular"
+                data-theme="outline"
+                data-text="signin_with"
+                data-size="large"
+                data-logo_alignment="left">
+            </div>
+            
+            <p style="margin-top: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                By signing in, you agree to our <a href="#" style="color: #f093fb;">Terms of Service</a> and <a href="#" style="color: #f093fb;">Privacy Policy</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i> Successfully signed in!
+    </div>
+
+    <script>
+        // State management
+        let currentUser = JSON.parse(localStorage.getItem('connectx_user')) || null;
+        
+        // DOM Elements
+        const elements = {
+            header: document.getElementById('header'),
+            loginBtn: document.getElementById('loginBtn'),
+            loginModal: document.getElementById('loginModal'),
+            closeModal: document.getElementById('closeModal'),
+            successMessage: document.getElementById('successMessage'),
+            backgroundAnimation: document.getElementById('backgroundAnimation')
+        };
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBackgroundAnimation();
+            initializeScrollEffects();
+            initializeModal();
+            updateUIForUser();
+            initializeScrollAnimations();
+            
+            // Check if user is already logged in
+            if (currentUser) {
+                showSuccessMessage('Welcome back, ' + currentUser.name + '!');
+            }
+        });
+        
+        // Background Animation
+        function initializeBackgroundAnimation() {
+            const numShapes = 20;
+            
+            for (let i = 0; i < numShapes; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('floating-shape');
+                
+                const size = Math.random() * 200 + 50;
+                shape.style.width = `${size}px`;
+                shape.style.height = `${size}px`;
+                shape.style.left = `${Math.random() * 100}vw`;
+                shape.style.top = `${Math.random() * 100}vh`;
+                shape.style.animationDuration = `${Math.random() * 15 + 10}s`;
+                shape.style.animationDelay = `${Math.random() * 5}s`;
+                
+                elements.backgroundAnimation.appendChild(shape);
+            }
+        }
+        
+        // Scroll Effects
+        function initializeScrollEffects() {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY > 50;
+                elements.header.classList.toggle('scrolled', scrolled);
+            });
+        }
+        
+        // Modal Controls
+        function initializeModal() {
+            elements.loginBtn.addEventListener('click', () => {
+                if (currentUser) {
+                    showUserMenu();
+                } else {
+                    elements.loginModal.style.display = 'flex';
+                }
+            });
+            
+            elements.closeModal.addEventListener('click', () => {
+                elements.loginModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (event) => {
+                if (event.target === elements.loginModal) {
+                    elements.loginModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Handle Google Sign-In response
+        function handleGoogleSignIn(response) {
+            // The response contains credential information
+            const credential = response.credential;
+            
+            // Decode the JWT token to get user info
+            const payload = parseJwt(credential);
+            
+            // Create user object
+            const user = {
+                id: payload.sub,
+                name: payload.name,
+                email: payload.email,
+                avatar: payload.picture,
+                signInTime: new Date().toISOString()
+            };
+            
+            // Store user data
+            currentUser = user;
+            localStorage.setItem('connectx_user', JSON.stringify(user));
+            
+            // Close modal and update UI
+            elements.loginModal.style.display = 'none';
+            updateUIForUser();
+            showSuccessMessage('Successfully signed in!');
+        }
+        
+        // Helper function to parse JWT tokens
+        function parseJwt(token) {
+            try {
+                return JSON.parse(atob(token.split('.')[1]));
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        function updateUIForUser() {
+            if (currentUser) {
+                elements.loginBtn.innerHTML = `
+                    <img src="${currentUser.avatar}" alt="${currentUser.name}" class="user-avatar">
+                    <span>${currentUser.name.split(' ')[0]}</span>
+                    <i class="fas fa-chevron-down"></i>
+                `;
+                elements.loginBtn.classList.add('user-profile');
+            } else {
+                elements.loginBtn.innerHTML = '<i class="fas fa-user"></i> Sign In';
+                elements.loginBtn.classList.remove('user-profile');
+            }
+        }
+        
+        function showUserMenu() {
+            // Remove any existing menus first
+            const existingMenu = document.querySelector('.user-menu-dropdown');
+            if (existingMenu) {
+                existingMenu.remove();
+                return;
+            }
+            
+            // Create user menu dropdown
+            const menu = document.createElement('div');
+            menu.classList.add('user-menu-dropdown');
+            menu.style.cssText = `
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                border-radius: 12px;
+                padding: 20px;
+                min-width: 200px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                color: #1f2937;
+                z-index: 1001;
+            `;
+            
+            menu.innerHTML = `
+                <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.1);">
+                    <strong>${currentUser.name}</strong><br>
+                    <small style="color: #666;">${currentUser.email}</small>
+                </div>
+                <button onclick="signOut()" style="
+                    background: none; 
+                    border: none; 
+                    color: #dc2626; 
+                    cursor: pointer; 
+                    padding: 8px 0;
+                    width: 100%;
+                    text-align: left;
+                ">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            `;
+            
+            // Position relative to login button
+            elements.loginBtn.style.position = 'relative';
+            elements.loginBtn.appendChild(menu);
+            
+            // Remove menu when clicking outside
+            setTimeout(() => {
+                document.addEventListener('click', function removeMenu(e) {
+                    if (!elements.loginBtn.contains(e.target)) {
+                        menu.remove();
+                        document.removeEventListener('click', removeMenu);
+                    }
+                });
+            }, 100);
+        }
+        
+        function signOut() {
+            // Sign out from Google
+            google.accounts.id.disableAutoSelect();
+            
+            // Clear local user data
+            currentUser = null;
+            localStorage.removeItem('connectx_user');
+            updateUIForUser();
+            showSuccessMessage('Successfully signed out!');
+            
+            // Remove any open menus
+            const menus = document.querySelectorAll('.user-menu-dropdown');
+            menus.forEach(menu => menu.remove());
+        }
+        
+        function showSuccessMessage(message, type = 'success') {
+            const successMsg = elements.successMessage;
+            successMsg.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            
+            // Set appropriate styling based on message type
+            if (type === 'success') {
+                successMsg.style.background = 'linear-gradient(45deg, #22c55e, #16a34a)';
+                successMsg.classList.remove('error-message');
+            } else {
+                successMsg.style.background = 'linear-gradient(45deg, #ef4444, #dc2626)';
+                successMsg.classList.add('error-message');
+            }
+            
+            successMsg.classList.add('show');
+            
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Feature card animations on scroll
+        function initializeScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+        
+        // Enhanced keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && elements.loginModal.style.display === 'flex') {
+                elements.loginModal.style.display = 'none';
+            }
+        });
+        
+        // Make signOut function global for the menu button
+        window.signOut = signOut;
+    </script>
+</body>
+</html>
